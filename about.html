@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Rahul Raj</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <style>
+        .about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 9% 40px;
+            color: white;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-duration: 1s;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .about-header p {
+            font-size: 18px;
+            color: #aaa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: red;
+        }
+
+        .about-text p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .about-text ul li {
+            font-size: 14px;
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .about-text ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: red;
+        }
+
+        .skills-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .skill-item i {
+            font-size: 30px;
+            color: red;
+            width: 40px;
+            text-align: center;
+        }
+
+        .skill-info h3 {
+            font-size: 16px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .skill-info p {
+            font-size: 12px;
+            color: #aaa;
+            margin: 0;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-img-box {
+            position: relative;
+            width: 300px;
+            height: 450px;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .about-img-box::before,
+        .about-img-box::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: conic-gradient(transparent, transparent, transparent, red);
+            transform: rotate(0deg);
+            animation: rotate-border 10s linear infinite;
+        }
+
+        .about-img-box::after {
+            animation-delay: -5s;
+        }
+
+        .about-img-box .img-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .about-img-box .img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            mix-blend-mode: lighten;
+        }
+
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about {
+                padding: 120px 5% 60px;
+            }
+
+            .about-header h1 {
+                font-size: 36px;
+            }
+
+            .about-text h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Portfolio</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="Active">About</a></li>
+            <!-- <li><a href="#">PortPolio</a></li> -->
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="bars-animation">
+        <div class="bar" style="--i:6"></div>
+        <div class="bar" style="--i:5"></div>
+        <div class="bar" style="--i:4"></div>
+        <div class="bar" style="--i:3"></div>
+        <div class="bar" style="--i:2"></div>
+        <div class="bar" style="--i:1"></div>
+    </div>
+
+    <section class="about">
+        <div class="about-header">
+            <h1>About Me</h1>
+            <p>Learn more about my journey and expertise</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Who Am I?</h2>
+                <p>
+                  Hello! I’m Rahul Raj, a passionate learner and aspiring Web Developer & Tech Enthusiast. I enjoy creating simple, responsive, and user-friendly websites using HTML, CSS, and basic JavaScript.
+                    I’m always curious about how things work, especially in web development, networking, and hardware-based projects. I like solving problems, learning from mistakes, and improving my skills through real-world practice and projects.
+                    Currently, I’m focused on building my portfolio, learning new technologies, and working on small projects that help me grow as a developer. My goal is to become a skilled professional who can create useful and meaningful digital solutions.
+                    I believe in continuous learning, hard work, and staying updated with new technologies.
+                </p>
+                <p>
+                    My journey in tech started with a curiosity about how things work on the internet. 
+                    Over the years, I've honed my skills in front-end and back-end development, 
+                    and I'm continuously learning new technologies to stay ahead in this fast-paced industry.
+                </p>
+
+               
+            </div>
+
+            <div class="about-image">
+                <div class="about-img-box">
+                    <div class="img-item">
+                        <img src="profile photo.png" alt="Rahul Raj">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="width: 100%; max-width: 1200px; margin-top: 40px;">
+           
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

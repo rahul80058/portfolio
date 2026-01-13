@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Rahul Raj</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <style>
+        .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 9% 40px;
+            color: white;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-duration: 1s;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .contact-header p {
+            font-size: 18px;
+            color: #aaa;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .contact-info-item i {
+            font-size: 24px;
+            color: red;
+            width: 40px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .contact-info-item h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .contact-info-item p {
+            font-size: 14px;
+            color: #ccc;
+            margin: 0;
+        }
+
+        .contact-info-item a {
+            color: red;
+            transition: 0.3s;
+        }
+
+        .contact-info-item a:hover {
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            padding: 10px;
+            border: 2px solid red;
+            border-radius: 50%;
+            font-size: 20px;
+            color: red;
+            transition: 0.5s;
+        }
+
+        .social-links a:hover {
+            background: red;
+            color: black;
+            box-shadow: 0 0 10px red;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: red;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            background: red;
+            border: 2px solid red;
+            border-radius: 40px;
+            box-shadow: 0 0 10px red;
+            font-size: 16px;
+            color: black;
+            font-weight: 600;
+            transition: 0.5s;
+            cursor: pointer;
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: red;
+            box-shadow: none;
+        }
+
+        .contact-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-img-box {
+            position: relative;
+            width: 300px;
+            height: 450px;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .contact-img-box::before,
+        .contact-img-box::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: conic-gradient(transparent, transparent, transparent, red);
+            transform: rotate(0deg);
+            animation: rotate-border 10s linear infinite;
+        }
+
+        .contact-img-box::after {
+            animation-delay: -5s;
+        }
+
+        .contact-img-box .img-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .contact-img-box .img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            mix-blend-mode: lighten;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact {
+                padding: 100px 5% 40px;
+            }
+
+            .contact-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">PortPolio</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <!-- <li><a href="#">PortPolio</a></li> -->
+            <li><a href="contact.html" class="Active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="bars-animation">
+        <div class="bar" style="--i:6"></div>
+        <div class="bar" style="--i:5"></div>
+        <div class="bar" style="--i:4"></div>
+        <div class="bar" style="--i:3"></div>
+        <div class="bar" style="--i:2"></div>
+        <div class="bar" style="--i:1"></div>
+    </div>
+
+    <section class="contact">
+        <div class="contact-header">
+            <h1>Get In Touch</h1>
+            <p>I'd love to hear from you. Let's connect and collaborate!</p>
+        </div>
+
+        <div class="contact-container">
+            <div>
+                <div class="contact-info">
+                    <h2 style="color: red; font-size: 28px; margin-bottom: 10px;">Contact Information</h2>
+                    
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:itsrahulme9gmail.com">itsrahulme9gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:+918005871297">+91 8005871297</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Availability</h3>
+                            <p>Monday - Friday, 10:00 AM - 6:00 PM IST</p>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 2px solid rgba(255, 0, 0, 0.3); padding-top: 20px; margin-top: 20px;">
+                        <h3 style="margin-bottom: 15px;">Follow Me</h3>
+                        <div class="social-links">
+                            <a href="https://github.com/rahul80058" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/its-rahul-me-3b736b2ba/" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://x.com/home/itsrahulme97" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 style="color: red; font-size: 28px; margin-bottom: 10px;">Send Me a Message</h2>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
